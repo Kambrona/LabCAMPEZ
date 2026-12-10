@@ -199,9 +199,9 @@ export const companyData = {
       icon: "CheckCircle2"
     },
     {
-      title: "El Código es de tu Propiedad",
-      desc: "Tu empresa tiene total control de sus plataformas, sin contratos amarrados ni letras pequeñas.",
-      icon: "Lock"
+      title: "Servicio Gestionado y Flexible",
+      desc: "Operas con acceso inmediato, soporte técnico y actualizaciones incluidas bajo suscripción mensual sin complicaciones.",
+      icon: "ShieldCheck"
     }
   ]
 };
