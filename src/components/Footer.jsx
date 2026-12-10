@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUp, MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
-export default function Footer({ onOpenAdmin }) {
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -100,15 +100,6 @@ export default function Footer({ onOpenAdmin }) {
           </div>
 
           <div className="flex items-center gap-3">
-            {onOpenAdmin && (
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="px-3 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 text-slate-400 hover:text-emerald-300 transition-colors cursor-pointer"
-              >
-                Panel Admin
-              </button>
-            )}
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import IntroSplash from './components/IntroSplash';
 import Navbar from './components/Navbar';
 import TechBackground from './components/TechBackground';
@@ -8,22 +8,9 @@ import PlatformsSection from './components/PlatformsSection';
 import WhyUs from './components/WhyUs';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import AdminMasterPanel from './components/AdminMasterPanel';
 
 export default function App() {
   const [splashFinished, setSplashFinished] = useState(false);
-  const [showAdminPanel, setShowAdminPanel] = useState(false);
-
-  useEffect(() => {
-    const checkHash = () => {
-      if (window.location.hash === '#admin') {
-        setShowAdminPanel(true);
-      }
-    };
-    checkHash();
-    window.addEventListener('hashchange', checkHash);
-    return () => window.removeEventListener('hashchange', checkHash);
-  }, []);
 
   const handleOpenContact = () => {
     const contactElem = document.getElementById('contacto');
@@ -57,18 +44,7 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <Footer onOpenAdmin={() => setShowAdminPanel(true)} />
-
-        {showAdminPanel && (
-          <AdminMasterPanel
-            onClose={() => {
-              setShowAdminPanel(false);
-              if (window.location.hash === '#admin') {
-                history.replaceState(null, '', window.location.pathname);
-              }
-            }}
-          />
-        )}
+        <Footer />
       </div>
     </>
   );
