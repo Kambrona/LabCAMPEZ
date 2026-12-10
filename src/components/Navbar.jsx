@@ -16,6 +16,7 @@ export default function Navbar({ onOpenContact }) {
 
   const navLinks = [
     { name: "¿A qué nos dedicamos?", href: "#servicios" },
+    { name: "Plataformas", href: "#plataformas" },
     { name: "Cómo trabajamos", href: "#metodologia" },
     { name: "Contacto", href: "#contacto" },
   ];

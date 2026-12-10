@@ -79,6 +79,93 @@ export const companyData = {
       ],
       badge: "En Producción",
       color: "sky"
+    },
+    {
+      id: "trainmaster",
+      name: "TrainMaster (GYM)",
+      category: "Gestión de Gimnasios",
+      tagline: "Rutinas animadas, socios, QR y control de mensualidades",
+      description:
+        "Plataforma web y móvil para gimnasios y entrenadores personales. Incluye catálogo de 54 ejercicios animados en SVG, subida de videos propios, medidas corporales, reserva de parqueo, control de acceso con QR y alertas de cobro por WhatsApp.",
+      icon: "Dumbbell",
+      idealFor: "Ideal para gimnasios, boxes y entrenadores",
+      features: [
+        {
+          title: "54 Ejercicios Animados + Videos",
+          desc: "Guía visual clara para cada rutina con opción de grabar técnica propia.",
+          icon: "Sparkles"
+        },
+        {
+          title: "Control de Acceso QR & Parqueo",
+          desc: "Escaneo de entrada de socios y reserva de espacios por hora.",
+          icon: "QrCode"
+        },
+        {
+          title: "Medidas Corporales y Mensualidades",
+          desc: "Seguimiento físico y avisos automáticos de renovación por WhatsApp.",
+          icon: "MessageCircle"
+        }
+      ],
+      badge: "Nuevo · En Producción",
+      color: "amber"
+    },
+    {
+      id: "rokola",
+      name: "Rokola Digital",
+      category: "Entretenimiento & Locales",
+      tagline: "Rocola interactiva en tiempo real para bares y restaurantes",
+      description:
+        "Sistema de música participativa donde los clientes escanean un QR desde su mesa, buscan canciones, usan créditos y las agregan a la cola en vivo con control total desde la barra o cabina.",
+      icon: "Music",
+      idealFor: "Ideal para bares, restaurantes y eventos",
+      features: [
+        {
+          title: "Cola en Vivo con Socket en Tiempo Real",
+          desc: "Sincronización instantánea entre la pantalla del local y los celulares.",
+          icon: "Flame"
+        },
+        {
+          title: "Control de Créditos y Prioridad",
+          desc: "Gestión de fichas/créditos por mesa y moderación desde administración.",
+          icon: "Smartphone"
+        },
+        {
+          title: "Acceso Rápido por Código QR",
+          desc: "Tus clientes eligen música sin descargar aplicaciones adicionales.",
+          icon: "QrCode"
+        }
+      ],
+      badge: "Nuevo · En Producción",
+      color: "violet"
+    },
+    {
+      id: "querystudio",
+      name: "Query Studio",
+      category: "Datos & Automatización ETL",
+      tagline: "Transformación visual de datos y flujos reproducibles",
+      description:
+        "Aplicación de escritorio de alto rendimiento para cargar archivos CSV, Excel o Parquet, aplicar filtros y cruces visuales con motor Polars/DuckDB, guardar flujos en YAML y exportar scripts Python listos para producción.",
+      icon: "Database",
+      idealFor: "Ideal para analistas, finanzas y operaciones",
+      features: [
+        {
+          title: "Motor Polars & DuckDB de Alta Velocidad",
+          desc: "Procesa cientos de miles de filas localmente en segundos.",
+          icon: "Zap"
+        },
+        {
+          title: "Flujos Visuales y Joins Sin Código",
+          desc: "Limpia, agrupa y cruza tablas viendo la vista previa en cada paso.",
+          icon: "Sparkles"
+        },
+        {
+          title: "Exportación Multi-Formato y Python",
+          desc: "Genera Excel, CSV, Parquet o el script Python reproducible del flujo.",
+          icon: "CheckCircle2"
+        }
+      ],
+      badge: "Nuevo · Escritorio",
+      color: "cyan"
     }
   ],
 
