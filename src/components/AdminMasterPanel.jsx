@@ -12,11 +12,11 @@ import {
   CalendarPlus,
   Trash2,
   Building2,
+  LogOut,
 } from 'lucide-react';
 import { companyData } from '../data/companyData';
 
 const STORAGE_KEY = 'labcampez_master_clients_v1';
-const DEMO_PIN = '2026';
 
 const INITIAL_CLIENTS = [
   {
@@ -72,8 +72,11 @@ function daysUntil(dateStr) {
 
 export default function AdminMasterPanel({ onClose }) {
   const [unlocked, setUnlocked] = useState(false);
-  const [pin, setPin] = useState('');
-  const [pinError, setPinError] = useState('');
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
   const [clients, setClients] = useState(INITIAL_CLIENTS);
   const [filterSystem, setFilterSystem] = useState('all');
   const [copiedId, setCopiedId] = useState(null);
@@ -85,6 +88,16 @@ export default function AdminMasterPanel({ onClose }) {
   const [monthlyCrc, setMonthlyCrc] = useState(20000);
   const [nextDueDate, setNextDueDate] = useState(addOneMonth(new Date().toISOString().slice(0, 10)));
   const [notes, setNotes] = useState('');
+
+  useEffect(() => {
+    fetch('/api/admin-auth')
+      .then((r) => (r.ok ? r.json() : { authenticated: false }))
+      .then((d) => {
+        if (d?.authenticated) setUnlocked(true);
+      })
+      .catch(() => {})
+      .finally(() => setCheckingSession(false));
+  }, []);
 
   useEffect(() => {
     try {
@@ -125,14 +138,35 @@ export default function AdminMasterPanel({ onClose }) {
     return clients.filter((c) => c.systemId === filterSystem);
   }, [clients, filterSystem]);
 
-  const handleUnlock = (e) => {
+  const handleUnlock = async (e) => {
     e.preventDefault();
-    if (pin.trim() === DEMO_PIN) {
-      setUnlocked(true);
-      setPinError('');
-    } else {
-      setPinError('PIN incorrecto. Para esta prueba usa 2026.');
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      const res = await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username.trim(), password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.authenticated) {
+        setUnlocked(true);
+        setPassword('');
+      } else {
+        setAuthError(data.error || 'No se pudo iniciar sesión.');
+      }
+    } catch {
+      setAuthError('Error de conexión con el servidor de autenticación.');
+    } finally {
+      setAuthLoading(false);
     }
+  };
+
+  const handleLogout = async () => {
+    await fetch('/api/admin-auth', { method: 'DELETE' }).catch(() => {});
+    setUnlocked(false);
+    setUsername('');
+    setPassword('');
   };
 
   const handleAddClient = (e) => {
@@ -204,43 +238,70 @@ export default function AdminMasterPanel({ onClose }) {
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800"
-            aria-label="Cerrar panel"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            {unlocked && (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300 hover:bg-slate-800"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Salir
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800"
+              aria-label="Cerrar panel"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {!unlocked ? (
+        {checkingSession ? (
+          <div className="p-12 text-center text-xs text-slate-400">
+            Verificando sesión segura...
+          </div>
+        ) : !unlocked ? (
           <form onSubmit={handleUnlock} className="max-w-sm mx-auto my-12 p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
             <div className="flex items-center gap-2 text-emerald-400">
               <Lock className="w-5 h-5" />
-              <h3 className="text-sm font-bold text-white">Acceso privado de administrador</h3>
+              <h3 className="text-sm font-bold text-white">Acceso exclusivo de administrador</h3>
             </div>
             <p className="text-xs text-slate-400">
-              Ingresa tu PIN maestro para gestionar clientes y cobros. (PIN de prueba: <code className="text-emerald-300 font-mono">2026</code>)
+              Ingresa tus credenciales configuradas en las variables de entorno del servidor (<code className="text-emerald-300 font-mono">ADMIN_USER</code> / <code className="text-emerald-300 font-mono">ADMIN_PASSWORD</code>).
             </p>
-            {pinError && (
+            {authError && (
               <p className="text-xs text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-lg px-3 py-2">
-                {pinError}
+                {authError}
               </p>
             )}
             <input
-              type="password"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder="PIN maestro"
+              type="text"
+              required
+              autoComplete="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Usuario"
               autoFocus
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+            />
+            <input
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Contraseña"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
             />
             <button
               type="submit"
-              className="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2.5 uppercase tracking-wider"
+              disabled={authLoading}
+              className="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold text-xs py-2.5 uppercase tracking-wider"
             >
-              Entrar al Panel Maestro
+              {authLoading ? 'Verificando...' : 'Entrar al Panel Maestro'}
             </button>
           </form>
         ) : (
