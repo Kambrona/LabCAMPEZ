@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUp, MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { companyData } from '../data/companyData';
+import InstagramIcon from './InstagramIcon';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -86,6 +87,20 @@ export default function Footer() {
                   className="text-sky-400 hover:text-sky-300 font-bold"
                 >
                   Escribir
+                </a>
+              </div>
+              <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <InstagramIcon className="w-4 h-4 text-emerald-400" />
+                  <span>Instagram: <strong>{companyData.instagramHandle}</strong></span>
+                </span>
+                <a
+                  href={companyData.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-emerald-400 hover:text-emerald-300 font-bold"
+                >
+                  Seguir
                 </a>
               </div>
             </div>

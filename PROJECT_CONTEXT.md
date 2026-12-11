@@ -42,6 +42,7 @@ Sitio web oficial de **Lab-CAMPEZ · Agile Tech Solutions** (Alajuela, Costa Ric
 
 ## 4. Bitácora de cambios recientes
 - **2026-12-10:**
+  - Integrado canal oficial de Instagram (`@lab_campez`) con enlace directo y código QR interactivo en [ContactSection.jsx](file:///d:/Proyectos/LabCAMPEZ/src/components/ContactSection.jsx) y acceso rápido en [Footer.jsx](file:///d:/Proyectos/LabCAMPEZ/src/components/Footer.jsx), guardando la imagen en `public/brand/lab-campez/instagram-qr.jpg`.
   - Eliminado por completo el Panel Maestro de administración (`AdminMasterPanel.jsx`), el acceso desde [Footer.jsx](file:///d:/Proyectos/LabCAMPEZ/src/components/Footer.jsx) y la ruta `#admin` en [App.jsx](file:///d:/Proyectos/LabCAMPEZ/src/App.jsx).
   - Eliminado el endpoint de autenticación (`api/admin-auth.js`) y la plantilla `.env.example`, dejando únicamente la página web pública.
   - Creado `PROJECT_CONTEXT.md` siguiendo la metodología del skill `/base` para mantener trazabilidad y lectura rápida del proyecto.

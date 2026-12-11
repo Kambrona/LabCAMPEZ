@@ -10,6 +10,9 @@ export const companyData = {
   phone: "6145-0104",
   phoneFormatted: "+506 6145-0104",
   whatsappNumber: "50661450104",
+  instagramHandle: "@lab_campez",
+  instagramUrl: "https://www.instagram.com/lab_campez?fqnt=b3p3bzBicTBieXow",
+  instagramQrImage: "/brand/lab-campez/instagram-qr.jpg",
   defaultWhatsAppMessage:
     "Hola Lab-CAMPEZ, me gustaría cotizar una solución digital para mi negocio.",
 
